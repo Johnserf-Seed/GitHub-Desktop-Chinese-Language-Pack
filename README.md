@@ -59,11 +59,11 @@
 
 | 来源 | 使用方法 |
 | --- | --- |
-| GitHub Actions | 每周一北京时间 10:00 计划生成官方 Windows x64 稳定版的汉化包。在成功运行的 **Artifacts** 中下载对应版本，解压外层下载包和内层 ZIP。产物保留 30 天。[查看运行记录](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/actions/workflows/update-language-pack.yml) |
+| GitHub Actions | 每天北京时间 10:17 计划检查 GitHub Desktop 官方稳定版。发现新版后生成 Windows x64 汉化包。通过审核条件的安装包可在 [Releases](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/releases) 下载。[查看运行记录](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/actions/workflows/update-language-pack.yml) |
 | 本机已安装的正式版 | 安装 Node.js 22 或更高版本，双击项目根目录的 `generate.cmd`，在 `dist/` 获取结果。如果该版本已经汉化，先恢复英文原版。 |
 | 官方最新 Windows x64 稳定版 | 安装 Node.js 22 或更高版本及 7-Zip，双击 `generate-latest.cmd`。工具下载官方安装包并解包，生成结果同样保存在 `dist/`。 |
 
-自动生成会复用已审核的翻译，新版出现的文案可能暂时保留英文。每周生成的下载包通过 Actions 提供，主分支中的预制包由维护者更新。
+自动生成会复用已审核的翻译。通过安装、重复安装、恢复和文件校验，且相对上一版未检出新增待译文案时，旧版会归档到对应版本分支，主分支和 Release 会更新。检测到新增待译文案或运行失败时，维护者会收到 Issue 提醒。生成成功的候选包保留在该次运行的 Artifacts 中 30 天。
 
 ## 反馈与贡献
 

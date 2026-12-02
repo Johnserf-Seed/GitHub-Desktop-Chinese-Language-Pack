@@ -3,7 +3,7 @@ name: Generate latest Chinese language pack
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 2 * * 1'
+    - cron: '17 2 * * *'
   push:
     branches: [main]
     paths:
@@ -20,30 +20,133 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  generate:
-    runs-on: windows-latest
-    timeout-minutes: 20
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.check.outputs.mode }}
+      current: ${{ steps.check.outputs.current }}
+      version: ${{ steps.check.outputs.version }}
+      sha256: ${{ steps.check.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Download and extract official stable Windows package
-        id: upstream
-        shell: pwsh
-        run: |
-          $source = ./scripts/download-latest.ps1 -Destination "$env:RUNNER_TEMP/upstream"
-          "version=$($source.Version)" >> $env:GITHUB_OUTPUT
-          "appPath=$($source.AppPath)" >> $env:GITHUB_OUTPUT
-      - name: Generate and validate translations
-        shell: pwsh
+      - name: Check published pack and official stable version
+        id: check
         env:
-          UPSTREAM_APP_PATH: ${{ steps.upstream.outputs.appPath }}
-        run: ./scripts/generate.ps1 -AppPath $env:UPSTREAM_APP_PATH
-      - name: Upload language pack and translation report
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/check-update.cjs
+
+  build:
+    needs: check
+    if: needs.check.outputs.mode == 'build'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      PREVIOUS: ${{ needs.check.outputs.current }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download pinned installer and build ZIP
+        id: generate
+        env:
+          EXPECTED_SHA256: ${{ needs.check.outputs.sha256 }}
+        run: |
+          $source = ./scripts/download-latest.ps1 -Destination "$env:RUNNER_TEMP/upstream" -ReleaseVersion $env:VERSION -ExpectedSha256 $env:EXPECTED_SHA256
+          "app=$($source.AppPath)" >> $env:GITHUB_OUTPUT
+          ./scripts/generate.ps1 -AppPath $source.AppPath
+      - name: Verify ZIP install, repeat install and restore
+        shell: powershell
+        env:
+          SOURCE_APP: ${{ steps.generate.outputs.app }}
+        run: ./scripts/ci/validate-pack.ps1 -Version $env:VERSION -OriginalApp $env:SOURCE_APP -Archive "dist/GitHubDesktop-$env:VERSION-zh-CN.zip"
+      - name: Check for new untranslated UI candidates
+        run: node scripts/ci/review-pack.cjs "app-$env:PREVIOUS" "dist/app-$env:VERSION" dist/new-ui-strings.json
+      - name: Keep candidate ZIP and review report
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: GitHubDesktop-${{ steps.upstream.outputs.version }}-zh-CN
-          path: dist/GitHubDesktop-*-zh-CN.zip
+          name: GitHubDesktop-${{ env.VERSION }}-zh-CN
+          path: |
+            dist/GitHubDesktop-*-zh-CN.zip
+            dist/new-ui-strings.json
           if-no-files-found: error
           retention-days: 30
+
+  publish:
+    needs: [check, build]
+    if: >-
+      ${{ !cancelled() && needs.check.result == 'success' &&
+      (needs.build.result == 'success' || needs.check.outputs.mode == 'repair') }}
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+      PREVIOUS: ${{ needs.check.outputs.current }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        if: needs.check.outputs.mode == 'build'
+        with:
+          name: GitHubDesktop-${{ env.VERSION }}-zh-CN
+          path: dist
+      - name: Archive previous version and advance main
+        if: needs.check.outputs.mode == 'build'
+        run: |
+          Expand-Archive -LiteralPath "dist/GitHubDesktop-$env:VERSION-zh-CN.zip" -DestinationPath dist
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/ci/publish-version.cjs $env:PREVIOUS $env:VERSION
+      - name: Publish verified release attachment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/ci/finish-release.ps1 -Version $env:VERSION
+
+  notify:
+    needs: [check, build, publish]
+    if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or refresh a maintainer issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version || needs.check.outputs.current || '检测' }}
+          OWNER: ${{ github.repository_owner }}
+          CHECK_RESULT: ${{ needs.check.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+        run: |
+          title="[自动更新] $VERSION 需要检查"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          body="$RUNNER_TEMP/notice.md"
+          cat > "$body" <<EOF
+          @$OWNER 汉化包自动更新需要检查。
+
+          [查看运行日志及候选包]($run_url)。版本检查：$CHECK_RESULT，生成与校验：$BUILD_RESULT，发布：$PUBLISH_RESULT。
+          如果发现新增文案，请下载运行附件中的 \`new-ui-strings.json\`。补充词典后推送至 main，或手动重新运行工作流。
+          EOF
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title $VERSION" --limit 100 --json number,title,author | jq -r --arg title "$title" '.[] | select(.title == $title and (.author.login == "app/github-actions" or .author.login == "github-actions[bot]")) | .number' | head -1)
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" -R "$GITHUB_REPOSITORY" --body-file "$body"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file "$body"
+          fi
