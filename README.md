@@ -4,9 +4,9 @@
 [![生成汉化包](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/actions/workflows/update-language-pack.yml/badge.svg?branch=main)](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/actions/workflows/update-language-pack.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-为 Windows 版 GitHub Desktop 提供简体中文界面。当前主分支提供 **3.7.0（Windows x64）** 汉化包，覆盖菜单、分支、提交、差异和设置，并补充了 Copilot 辅助提交、仓库账户选择和缺失工作树提示。
+为 Windows 版 GitHub Desktop 提供简体中文界面。此历史分支提供 **3.7.0（Windows x64）** 汉化包，覆盖菜单、分支、提交、差异和设置，并补充了 Copilot 辅助提交、仓库账户选择和缺失工作树提示。
 
-**[下载 3.7.0 项目 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/main.zip)** · [查看汉化包](app-3.7.0/) · [历史版本](#历史版本) · [汉化效果截图](#汉化效果截图)
+**[下载 3.7.0 项目 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/version/3.7.0.zip)** · [查看汉化包](app-3.7.0/) · [历史版本](#历史版本) · [汉化效果截图](#汉化效果截图)
 
 ## 安装 3.7.0
 
@@ -21,6 +21,8 @@
 | 恢复英文界面 | 退出程序，运行同一文件夹中的 `restore.cmd`。 |
 | GitHub Desktop 已升级 | 下载与新版本号完全匹配的包，退出程序后直接安装。各版本分别保存备份。 |
 | 更新同一版本的汉化 | 退出程序，先运行新包中的 `restore.cmd`，再运行 `install.cmd`。 |
+
+[查看主分支的最新版](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack)
 
 ## 历史版本
 
