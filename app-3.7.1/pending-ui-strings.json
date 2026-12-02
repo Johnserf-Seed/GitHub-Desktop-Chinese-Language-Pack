@@ -3,13 +3,19 @@
     "file": "main.js",
     "text": "external editor",
     "source": "app/src/main-process/menu/build-default-menu.ts",
-    "line": 370
+    "line": 368
   },
   {
     "file": "main.js",
     "text": "Unable to get spell check menu items  - no electron context-menu event",
     "source": "app/src/main-process/menu/build-spell-check-menu.ts",
     "line": 23
+  },
+  {
+    "file": "renderer.js",
+    "text": "GitHub Desktop",
+    "source": "app/src/ui/lib/app-proxy.ts",
+    "line": 38
   },
   {
     "file": "renderer.js",
@@ -22,6 +28,24 @@
     "text": " (took ",
     "source": "app/src/ui/lib/git-perf.ts",
     "line": 31
+  },
+  {
+    "file": "renderer.js",
+    "text": " took ",
+    "source": "app/src/ui/lib/timing.ts",
+    "line": 7
+  },
+  {
+    "file": "renderer.js",
+    "text": "Error parsing updates url",
+    "source": "app/src/ui/lib/update-store.ts",
+    "line": 232
+  },
+  {
+    "file": "renderer.js",
+    "text": "Error updating priority update status",
+    "source": "app/src/ui/lib/update-store.ts",
+    "line": 295
   },
   {
     "file": "renderer.js",
@@ -67,18 +91,6 @@
   },
   {
     "file": "renderer.js",
-    "text": "Error parsing updates url",
-    "source": "app/src/ui/lib/update-store.ts",
-    "line": 232
-  },
-  {
-    "file": "renderer.js",
-    "text": "Error updating priority update status",
-    "source": "app/src/ui/lib/update-store.ts",
-    "line": 295
-  },
-  {
-    "file": "renderer.js",
     "text": "Press ",
     "source": "app/src/ui/window/full-screen-info.tsx",
     "line": 155
@@ -88,12 +100,6 @@
     "text": "to exit fullscreen",
     "source": "app/src/ui/window/full-screen-info.tsx",
     "line": 155
-  },
-  {
-    "file": "renderer.js",
-    "text": " took ",
-    "source": "app/src/ui/lib/timing.ts",
-    "line": 7
   },
   {
     "file": "renderer.js",
@@ -117,37 +123,37 @@
     "file": "renderer.js",
     "text": "Path: ",
     "source": "app/src/ui/repositories-list/repositories-list.tsx",
-    "line": 229
+    "line": 228
   },
   {
     "file": "renderer.js",
     "text": "ProTip! Press",
     "source": "app/src/ui/repositories-list/repositories-list.tsx",
-    "line": 426
+    "line": 421
   },
   {
     "file": "renderer.js",
     "text": "Ctrl",
     "source": "app/src/ui/repositories-list/repositories-list.tsx",
-    "line": 429
+    "line": 424
   },
   {
     "file": "renderer.js",
     "text": "to quickly add a local repository, and",
     "source": "app/src/ui/repositories-list/repositories-list.tsx",
-    "line": 426
+    "line": 421
   },
   {
     "file": "renderer.js",
     "text": "Shift",
     "source": "app/src/ui/repositories-list/repositories-list.tsx",
-    "line": 435
+    "line": 430
   },
   {
     "file": "renderer.js",
     "text": "to clone from anywhere within the app",
     "source": "app/src/ui/repositories-list/repositories-list.tsx",
-    "line": 426
+    "line": 421
   },
   {
     "file": "renderer.js",
@@ -411,7 +417,7 @@
     "file": "renderer.js",
     "text": "force push",
     "source": "app/src/ui/toolbar/push-pull-button.tsx",
-    "line": 352
+    "line": 351
   },
   {
     "file": "renderer.js",
@@ -507,7 +513,7 @@
     "file": "renderer.js",
     "text": "checkout branch from list",
     "source": "app/src/ui/branches/branches-container.tsx",
-    "line": 438
+    "line": 422
   },
   {
     "file": "renderer.js",
@@ -525,85 +531,85 @@
     "file": "renderer.js",
     "text": "create commit",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 942
+    "line": 956
   },
   {
     "file": "renderer.js",
     "text": "Your changes will modify your ",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1679
+    "line": 1691
   },
   {
     "file": "renderer.js",
     "text": "to make these changes as a new commit.",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1679
+    "line": 1691
   },
   {
     "file": "renderer.js",
     "text": "You don't have write access to ",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1759
+    "line": 1771
   },
   {
     "file": "renderer.js",
     "text": ". Want to",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1759
+    "line": 1771
   },
   {
     "file": "renderer.js",
     "text": " is a protected branch. Want to",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1778
+    "line": 1790
   },
   {
     "file": "renderer.js",
     "text": "The branch name ",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1788
+    "line": 1800
   },
   {
     "file": "renderer.js",
     "text": " fails",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1788
+    "line": 1800
   },
   {
     "file": "renderer.js",
     "text": "that ",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1788
+    "line": 1800
   },
   {
     "file": "renderer.js",
     "text": " prevent it from being published",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1788
+    "line": 1800
   },
   {
     "file": "renderer.js",
     "text": "apply to the branch ",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1815
+    "line": 1827
   },
   {
     "file": "renderer.js",
     "text": " that require signed commits",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1815
+    "line": 1827
   },
   {
     "file": "renderer.js",
     "text": " that",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1837
+    "line": 1849
   },
   {
     "file": "renderer.js",
     "text": " prevent pushing",
     "source": "app/src/ui/changes/commit-message.tsx",
-    "line": 1837
+    "line": 1849
   },
   {
     "file": "renderer.js",
@@ -747,7 +753,7 @@
     "file": "renderer.js",
     "text": "keyboard selection toggle despite no file - what?",
     "source": "app/src/ui/changes/sidebar.tsx",
-    "line": 338
+    "line": 356
   },
   {
     "file": "renderer.js",
@@ -921,31 +927,31 @@
     "file": "renderer.js",
     "text": "Date: ",
     "source": "app/src/ui/history/commit-list.tsx",
-    "line": 539
+    "line": 536
   },
   {
     "file": "renderer.js",
     "text": "Use ",
     "source": "app/src/ui/history/commit-list.tsx",
-    "line": 661
+    "line": 658
   },
   {
     "file": "renderer.js",
     "text": " to choose a new location.",
     "source": "app/src/ui/history/commit-list.tsx",
-    "line": 661
+    "line": 658
   },
   {
     "file": "renderer.js",
     "text": "Press ",
     "source": "app/src/ui/history/commit-list.tsx",
-    "line": 666
+    "line": 663
   },
   {
     "file": "renderer.js",
     "text": " to confirm.",
     "source": "app/src/ui/history/commit-list.tsx",
-    "line": 666
+    "line": 663
   },
   {
     "file": "renderer.js",
@@ -1539,19 +1545,19 @@
     "file": "renderer.js",
     "text": "No other editors found.",
     "source": "app/src/ui/preferences/integrations.tsx",
-    "line": 255
+    "line": 227
   },
   {
     "file": "renderer.js",
     "text": "Install ",
     "source": "app/src/ui/preferences/integrations.tsx",
-    "line": 257
+    "line": 229
   },
   {
     "file": "renderer.js",
     "text": "GitHub Copilot",
     "source": "app/src/ui/preferences/integrations.tsx",
-    "line": 388
+    "line": 357
   },
   {
     "file": "renderer.js",
@@ -1581,13 +1587,13 @@
     "file": "renderer.js",
     "text": "Copilot",
     "source": "app/src/ui/preferences/preferences.tsx",
-    "line": 402
+    "line": 401
   },
   {
     "file": "renderer.js",
     "text": "Git",
     "source": "app/src/ui/preferences/preferences.tsx",
-    "line": 406
+    "line": 405
   },
   {
     "file": "renderer.js",
@@ -2037,7 +2043,7 @@
     "file": "renderer.js",
     "text": "GitHub Desktop",
     "source": "app/src/ui/about/about.tsx",
-    "line": 273
+    "line": 270
   },
   {
     "file": "renderer.js",
@@ -3151,12 +3157,6 @@
   },
   {
     "file": "renderer.js",
-    "text": "GitHub Desktop",
-    "source": "app/src/ui/lib/app-proxy.ts",
-    "line": 38
-  },
-  {
-    "file": "renderer.js",
     "text": "at line ",
     "source": "app/src/ui/secret-scanning/push-protection-error-location.tsx",
     "line": 52
@@ -3267,49 +3267,49 @@
     "file": "renderer.js",
     "text": "App ready time: ",
     "source": "app/src/ui/app.tsx",
-    "line": 357
+    "line": 356
   },
   {
     "file": "renderer.js",
     "text": "Load time: ",
     "source": "app/src/ui/app.tsx",
-    "line": 358
+    "line": 357
   },
   {
     "file": "renderer.js",
     "text": "Renderer ready time: ",
     "source": "app/src/ui/app.tsx",
-    "line": 359
+    "line": 358
   },
   {
     "file": "renderer.js",
     "text": "Could not determine repository type",
     "source": "app/src/ui/app.tsx",
-    "line": 1263
+    "line": 1254
   },
   {
     "file": "renderer.js",
     "text": "#repository-sidebar button.commit-button",
     "source": "app/src/ui/app.tsx",
-    "line": 1521
+    "line": 1512
   },
   {
     "file": "renderer.js",
     "text": "Could not securely connect to the server, because its certificate is not trusted. Attackers might be trying to steal your information.\n\nTo connect unsafely, which may put your data at risk, you can “Always trust” the certificate and try again.",
     "source": "app/src/ui/app.tsx",
-    "line": 1543
+    "line": 1534
   },
   {
     "file": "renderer.js",
     "text": "Attempted to open a popup of type '",
     "source": "app/src/ui/app.tsx",
-    "line": 1642
+    "line": 1633
   },
   {
     "file": "renderer.js",
     "text": "' without an Id",
     "source": "app/src/ui/app.tsx",
-    "line": 1642
+    "line": 1633
   },
   {
     "file": "renderer.js",
@@ -3339,7 +3339,7 @@
     "file": "renderer.js",
     "text": "Tip is not in a valid state, which is required to start the cherry-pick flow",
     "source": "app/src/ui/app.tsx",
-    "line": 4255
+    "line": 4242
   },
   {
     "file": "renderer.js",
