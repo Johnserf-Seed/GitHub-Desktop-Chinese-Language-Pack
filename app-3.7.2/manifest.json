@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "product": "GitHub Desktop",
+  "version": "3.7.2",
+  "locale": "zh-CN",
+  "translationAuthor": "Johnserf-Seed",
+  "translationAuthorUrl": "https://github.com/Johnserf-Seed",
+  "dictionarySha256": "7860cbc839782aae463a38927fec71009e192efa767f107e075757cd3b05df06",
+  "files": {
+    "main.js": {
+      "originalSha256": "a7bf893d4b22ee8ee9cff9c27c3f18883e2750a3af724da3e4193806055b70ce",
+      "translatedSha256": "300d64855404e4aebfcce04868e2837caa36551c68211e59bce3d6aae24450ff",
+      "occurrences": 79
+    },
+    "renderer.js": {
+      "originalSha256": "b0f6cd5871e8b74f862f9f5dc785fff40781276951c11dd4e5d6fc75e635f22a",
+      "translatedSha256": "f21f1893f5097102aaf4a24f628bc160715576afe9aa669ab4efbfd22945b200",
+      "occurrences": 1647
+    }
+  }
+}

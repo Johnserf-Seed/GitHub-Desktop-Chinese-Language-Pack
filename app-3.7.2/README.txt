@@ -1,4 +1,4 @@
-GitHub Desktop 3.7.1 简体中文汉化包
+GitHub Desktop 3.7.2 简体中文汉化包
 汉化作者：Johnserf-Seed
 
 本包包含 1356 条不同文案，共替换 1726 处。

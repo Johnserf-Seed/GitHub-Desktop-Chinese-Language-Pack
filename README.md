@@ -1,17 +1,17 @@
 # GitHub Desktop 简体中文汉化包
 
-[![GitHub Desktop 3.7.1](https://img.shields.io/badge/GitHub_Desktop-3.7.1-blue)](app-3.7.1/)
+[![GitHub Desktop 3.7.2](https://img.shields.io/badge/GitHub_Desktop-3.7.2-blue)](app-3.7.2/)
 [![生成汉化包](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/actions/workflows/update-language-pack.yml/badge.svg?branch=main)](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/actions/workflows/update-language-pack.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-为 Windows 版 GitHub Desktop 提供简体中文界面。当前主分支提供 **3.7.1（Windows x64）** 汉化包，覆盖菜单、分支、提交、差异和设置，并补充了 Copilot 辅助提交、仓库账户选择和缺失工作树提示。
+为 Windows 版 GitHub Desktop 提供简体中文界面。当前主分支提供 **3.7.2（Windows x64）** 汉化包，覆盖菜单、分支、提交、差异和设置，并补充了 Copilot 辅助提交、仓库账户选择和缺失工作树提示。
 
-[下载 3.7.1 汉化包](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/releases/download/v3.7.1/GitHubDesktop-3.7.1-zh-CN.zip) · **[下载 3.7.1 项目 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/main.zip)** · [查看汉化包](app-3.7.1/) · [历史版本](#历史版本) · [汉化效果截图](#汉化效果截图)
+[下载 3.7.2 汉化包](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/releases/download/v3.7.2/GitHubDesktop-3.7.2-zh-CN.zip) · **[下载 3.7.2 项目 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/main.zip)** · [查看汉化包](app-3.7.2/) · [历史版本](#历史版本) · [汉化效果截图](#汉化效果截图)
 
-## 安装 3.7.1
+## 安装 3.7.2
 
-1. 在 GitHub Desktop 的 **Help → About GitHub Desktop**（帮助 → 关于）确认版本为 **3.7.1**。其他版本请从下方表格下载。
-2. 下载并解压汉化包或项目 ZIP，进入其中的 `app-3.7.1/` 文件夹。
+1. 在 GitHub Desktop 的 **Help → About GitHub Desktop**（帮助 → 关于）确认版本为 **3.7.2**。其他版本请从下方表格下载。
+2. 下载并解压汉化包或项目 ZIP，进入其中的 `app-3.7.2/` 文件夹。
 3. 正常退出 GitHub Desktop，双击 `install.cmd`。提示安装成功后重新启动，即可看到中文界面。
 
 安装无需管理员权限。首次安装会备份原文件，重复安装同一份包会保留最初的备份。
@@ -28,6 +28,7 @@
 
 | GitHub Desktop 版本 | 安装说明 | 下载 |
 | --- | --- | --- |
+| 3.7.1 | [查看 3.7.1 分支](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/tree/version/3.7.1) | [下载 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/version/3.7.1.zip) |
 | 3.7.0 | [查看 3.7.0 分支](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/tree/version/3.7.0) | [下载 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/version/3.7.0.zip) |
 | 3.6.11 | [查看 3.6.11 分支](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/tree/version/3.6.11) | [下载 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/version/3.6.11.zip) |
 | 3.6.7 | [查看 3.6.7 分支](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/tree/version/3.6.7) | [下载 ZIP](https://github.com/Johnserf-Seed/GitHub-Desktop-Chinese-Language-Pack/archive/refs/heads/version/3.6.7.zip) |

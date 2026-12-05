@@ -1,5 +1,5 @@
 {
-  "version": "3.7.1",
+  "version": "3.7.2",
   "locale": "zh-CN",
   "translationAuthor": "Johnserf-Seed",
   "translationAuthorUrl": "https://github.com/Johnserf-Seed",
@@ -7,13 +7,13 @@
   "parserVersion": "8.17.0",
   "files": {
     "main.js": {
-      "originalSha256": "bff4c1411f23ca390674328ceebbb85d4fbbe5c65c54cb1b6e1c12fa9e0c47fd",
-      "translatedSha256": "716e2b41a030fb4b6f8357a16acd6e4aaa107d4e23e51dcf7323e408784aa944",
+      "originalSha256": "a7bf893d4b22ee8ee9cff9c27c3f18883e2750a3af724da3e4193806055b70ce",
+      "translatedSha256": "300d64855404e4aebfcce04868e2837caa36551c68211e59bce3d6aae24450ff",
       "occurrences": 79
     },
     "renderer.js": {
-      "originalSha256": "140f3cc85468adfbb0ad398ba2295a94f9ff5c0f68dc61de81371bdc7f248407",
-      "translatedSha256": "05c86f54e8354398e987e69be430523032bafc03994ee31e6ccb48fa42f2d8b5",
+      "originalSha256": "b0f6cd5871e8b74f862f9f5dc785fff40781276951c11dd4e5d6fc75e635f22a",
+      "translatedSha256": "f21f1893f5097102aaf4a24f628bc160715576afe9aa669ab4efbfd22945b200",
       "occurrences": 1647
     }
   },
